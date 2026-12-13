@@ -8,7 +8,7 @@
 > ## 📥 直接下载（无需 git / 无需编译）
 >
 > 到 [Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/latest) 下载
-> **[M4-Camera-Tool-Mac-1.03-SuMu.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.03-mac/M4-Camera-Tool-Mac-1.03-SuMu.zip)**（约 5 MB）。
+> **[M4-Camera-Tool-Mac-1.03.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.03-mac/M4-Camera-Tool-Mac-1.03.zip)**（约 5 MB）。
 >
 > 解压后：**① 双击 `install.command`**（首次自动装环境，约 1–3 分钟，需联网）→ **② 双击 `启动.command`** 打开工具。
 > 如遇系统拦截：右键 → 打开；或在终端执行 `xattr -cr 解压后的目录`。
