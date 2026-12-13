@@ -23,12 +23,18 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def _is_cache(path):
+    """Runtime caches are regenerated locally and never shipped."""
+    parts = set(path.parts)
+    return '__pycache__' in parts or path.suffix.lower() == '.pyc'
+
+
 def build():
     files = {}
 
     # 1. All files under app/ that exist in this macOS package.
     for path in sorted((ROOT / 'app').rglob('*')):
-        if not path.is_file():
+        if not path.is_file() or _is_cache(path):
             continue
         rel = path.relative_to(ROOT).as_posix()
         if rel == 'app/release.json':
@@ -41,7 +47,7 @@ def build():
         if not base.exists():
             continue
         for path in sorted(base.rglob('*')):
-            if not path.is_file():
+            if not path.is_file() or _is_cache(path):
                 continue
             if path.suffix.lower() in ('.pyd', '.dll', '.so'):
                 continue
