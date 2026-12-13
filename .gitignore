@@ -1,0 +1,20 @@
+# Local Python environment (rebuilt by install.command)
+.venv/
+
+# Runtime state and logs
+state/
+*.log
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor / IDE
+.idea/
+.vscode/

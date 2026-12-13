@@ -1,0 +1,8 @@
+{
+  "version": "0.15.2",
+  "url": "https://ziglang.org/download/0.15.2/zig-aarch64-macos-0.15.2.tar.xz",
+  "archive_sha256": "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b",
+  "executable_sha256": "c65cd34917923f575448cc0603dd7c2326da0af0e5c323043d090662dcdf351c",
+  "source": "https://ziglang.org/download/index.json",
+  "target": "aarch64-macos"
+}
