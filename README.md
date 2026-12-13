@@ -5,7 +5,17 @@
 
 索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。SuMu制作。
 
-> 这是给相机刷写自定义固件的工具，**存在变砖风险**。本移植版已完成离线验证，但**尚未经过实机验证**。请在充分知悉风险的前提下使用，风险由使用者自行承担。详见 [Mac使用说明.md](Mac使用说明.md)。
+> ## 📥 直接下载（无需 git / 无需编译）
+>
+> 到 [Releases 页面](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/latest) 下载
+> **[M4-Camera-Tool-Mac-1.03-SuMu.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.03-mac/M4-Camera-Tool-Mac-1.03-SuMu.zip)**（约 5 MB）。
+>
+> 解压后：**① 双击 `install.command`**（首次自动装环境，约 1–3 分钟，需联网）→ **② 双击 `启动.command`** 打开工具。
+> 如遇系统拦截：右键 → 打开；或在终端执行 `xattr -cr 解压后的目录`。
+>
+> 压缩包不含运行环境（Python 解释器软链到本机路径，打包给别人无法使用），由 `install.command` 在你自己的 Mac 上自动重建，因此任何 Apple Silicon Mac 都能用。
+
+> ⚠️ 这是给相机刷写自定义固件的工具，**存在变砖风险**。本移植版已完成离线验证，但**尚未经过实机验证**。请在充分知悉风险的前提下使用，风险由使用者自行承担。详见 [Mac使用说明.md](Mac使用说明.md)。
 
 ## 这是什么
 
