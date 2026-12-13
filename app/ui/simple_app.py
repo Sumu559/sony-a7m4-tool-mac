@@ -90,7 +90,7 @@ class App:
         self.usb_message = None
         self.windows_restart = False
         self.last_output_at = None
-        root.title('M4 相机工具 · SuMu制作')
+        root.title('M4 相机工具')
         root.configure(bg=BG)
         root.geometry('920x710+35+35')
         root.minsize(760, 660)
@@ -107,7 +107,6 @@ class App:
         header = tk.Frame(outer, bg=BG)
         header.pack(fill='x', pady=(0, 20))
         tk.Label(header, text='M4 相机工具', font=('PingFang SC', 23, 'bold'), bg=BG, fg=INK).pack(side='left')
-        tk.Label(header, text='SuMu制作', font=('PingFang SC', 12, 'bold'), bg=BG, fg=GREEN).pack(side='left', padx=(12, 0), pady=(8, 0))
         tk.Label(header, text=VERSION, bg=BG, fg=MUTED).pack(side='right')
         card = tk.Frame(outer, bg=WHITE, padx=26, pady=22)
         card.pack(fill='x')
