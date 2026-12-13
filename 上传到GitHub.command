@@ -40,7 +40,7 @@ HTTP=$(curl -s -o /tmp/m4_gh_create.json -w "%{http_code}" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Accept: application/vnd.github+json" \
     https://api.github.com/user/repos \
-    -d "{\"name\":\"$REPO\",\"description\":\"索尼 A7M4 相机工具的 Apple Silicon Mac 原生移植版（SuMu制作）\",\"private\":false,\"auto_init\":false}")
+    -d "{\"name\":\"$REPO\",\"description\":\"索尼 A7M4 相机工具的 Apple Silicon Mac 原生移植版\",\"private\":false,\"auto_init\":false}")
 if [ "$HTTP" = "201" ]; then
     echo "仓库已创建。"
 elif [ "$HTTP" = "422" ]; then
