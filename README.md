@@ -3,7 +3,7 @@
 [![platform](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-brightgreen)](https://www.apple.com/macos/)
 [![status](https://img.shields.io/badge/status-unverified%20on%20hardware-orange)](Mac使用说明.md)
 
-索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。SuMu制作。
+索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。
 
 > ## 📥 直接下载（无需 git / 无需编译）
 >
