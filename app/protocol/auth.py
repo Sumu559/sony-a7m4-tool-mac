@@ -110,7 +110,7 @@ class LibusbCameraDriver(object):
             except Exception as e:
                 raise ProbeError(
                     'macOS 内核驱动仍占用相机 USB 接口。请用管理员权限启动工具'
-                    '（启动时输入系统密码），再重试：' + str(e)) from e
+                    '（在终端里输入 sudo 密码），再重试：' + str(e)) from e
             try:
                 import usb.util as _util
                 # pyusb's ResourceManager tracks claimed interfaces in
@@ -119,8 +119,9 @@ class LibusbCameraDriver(object):
                 _util.claim_interface(dev, 0)
             except Exception as e:
                 raise ProbeError(
-                    '无法占用相机 USB 接口。macOS 需要管理员权限才能接管被内核'
-                    '驱动占用的设备，请用管理员权限启动工具后重试：' + str(e)) from e
+                    '无法占用相机 USB 接口：macOS 未能接管被内核驱动占用的设备。'
+                    '请在终端里以 sudo 启动（启动脚本会在终端请求密码）；若仍失败，'
+                    '可能是 macOS 15.3+ 对 USB 接口捕获的系统限制：' + str(e)) from e
         self.bulk_in = next((a for a in eps if a & 128), None)
         self.bulk_out = next((a for a in eps if not a & 128), None)
         if self.bulk_in is None or self.bulk_out is None:
