@@ -23,7 +23,7 @@
     "app/entry.py": "50354b705597196aca477c26d70ec83fa5fd25644bce843e1c69769535dcae1f",
     "app/integrity_lease.py": "33fb96dcc86bfc1861d73116b84edab46365a1afef67e283ff5b960fd6b5482b",
     "app/mac_compat.py": "cb701ef8b6db3534db9ca532e8e7bf5858f8d983fae29da7fb419a68315b4e40",
-    "app/mac_provider.py": "38720470a20546db94c037b4927534ded7f58347a494ec7184d672677a89ce6e",
+    "app/mac_provider.py": "7160c495969fb7412be48d6f95f59dadc4e070c551b303d44c415f5527bb2aed",
     "app/mac_usb.py": "7d36ed3313eb0bf6927b29faaa207f7fd902969ef8b6a0371cd9b98ba2994867",
     "app/mac_zig.py": "1a21cc7f2c9ec690f9f7c2d5907eadc3f25bd1b5605c657de9b304f0e930710e",
     "app/menu_custom/dual_job.py": "f7504ba956bfe8cc9766f20300c229cb9d6d7ba56e132725c7bb6bc2e3026fa8",
