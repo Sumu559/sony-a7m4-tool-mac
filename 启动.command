@@ -8,26 +8,43 @@ SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
 CANDIDATES=(
   "$SELF_DIR"
   "$HOME/Desktop/M4相机工具_Mac_1.03"
+  "$HOME/Downloads/M4相机工具_Mac_1.03"
   "$HOME/M4相机工具_Mac_1.03"
-  "$HOME/WorkBuddy/2026-12-13-21-12-57/M4相机工具_Mac_1.03"
 )
 
 TOOL_DIR=""
 for d in "${CANDIDATES[@]}"; do
-  if [ -x "$d/.venv/bin/python" ] && [ -f "$d/run_mac.py" ]; then
+  if [ -f "$d/run_mac.py" ] && [ -f "$d/app/entry.py" ]; then
     TOOL_DIR="$d"
     break
   fi
 done
 
 if [ -z "$TOOL_DIR" ]; then
-  echo "未找到 M4 工具本体。请保留整个 M4相机工具_Mac_1.03 目录（含 .venv 与 run_mac.py）。" >&2
-  echo "已查找: ${CANDIDATES[*]}" >&2
+  echo "未找到工具程序文件。" >&2
+  echo "请确认已把压缩包完整解压，并让『启动.command』与 app/、run_mac.py 待在同一个文件夹里。" >&2
+  echo "已查找：${CANDIDATES[*]}" >&2
   read -r -p "按回车键关闭..." _
   exit 1
 fi
 
 cd "$TOOL_DIR" || exit 1
+
+# 首次使用：运行环境还没装（.venv 不存在）时自动补装，
+# 避免用户跳过 install.command 直接启动而误以为压缩包损坏。
+if [ ! -x .venv/bin/python ]; then
+  echo "== 首次使用：正在安装运行环境 =="
+  echo "这一步只需一次，约 1-3 分钟，需要联网。"
+  echo ""
+  if ! M4_NO_PAUSE=1 bash "$TOOL_DIR/install.command"; then
+    echo ""
+    echo "环境安装失败。请手动双击同目录的 install.command，按提示解决后再次启动。" >&2
+    read -r -p "按回车键关闭..." _
+    exit 1
+  fi
+  echo ""
+fi
+
 PY="$TOOL_DIR/.venv/bin/python"
 
 # macOS: libusb can only seize a USB interface held by the kernel mass-storage
