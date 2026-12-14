@@ -7,6 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import struct
 import subprocess
+import sys
 import tarfile
 from common import ROOT, dependencies, file_sha, local_path, locked, new_dir, require, save_json, sha
 dependencies()
@@ -187,13 +188,22 @@ def map_range(fs, stream, offset, length):
     require(total == length, 'FAT range exceeds allocation')
     return result
 
+MAC_SQUASH_TOOLS = {
+    'sqfs2tar': '931a4ff697a9d039226d5c4ae2c90e45449e583497fe96f23b41b165ee5283f1',
+    'tar2sqfs': '63c7dbea578988f2058e8536007f8bc9aa7794ec7c00809ee8e256349fdc3569',
+}
+
 def rebuild_initrd(initrd, replacements, work):
     tools = ROOT / PROFILE['squash_tools_directory']
-    for name, digest in PROFILE['squash_tools'].items():
+    mac = sys.platform == 'darwin'
+    digests = MAC_SQUASH_TOOLS if mac else PROFILE['squash_tools']
+    for name, digest in digests.items():
         locked(tools / name, digest)
+    sqfs2tar = tools / ('sqfs2tar' if mac else 'sqfs2tar.exe')
+    tar2sqfs = tools / ('tar2sqfs' if mac else 'tar2sqfs.exe')
     (work / 'source.img').write_bytes(initrd)
     with (work / 'source.tar').open('xb') as out:
-        subprocess.run([str(tools / 'sqfs2tar.exe'), '--no-skip', '--root-becomes', '.', 'source.img'], cwd=work, stdout=out, stderr=subprocess.PIPE, check=True, timeout=120)
+        subprocess.run([str(sqfs2tar), '--no-skip', '--root-becomes', '.', 'source.img'], cwd=work, stdout=out, stderr=subprocess.PIPE, check=True, timeout=120)
     changed = set()
     with tarfile.open(work / 'source.tar', 'r:') as src, tarfile.open(work / 'modified.tar', 'x', format=tarfile.PAX_FORMAT) as dst:
         for m in src:
@@ -210,7 +220,7 @@ def rebuild_initrd(initrd, replacements, work):
                 dst.addfile(member, src.extractfile(m) if m.isfile() else None)
     require(changed == replacements.keys(), 'Missing initrd patch target')
     with (work / 'modified.tar').open('rb') as source:
-        subprocess.run([str(tools / 'tar2sqfs.exe'), '--no-skip', '--quiet', '-j', '1', '-c', 'gzip', '-b', '131072', '--exportable', 'candidate.img'], cwd=work, stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=120)
+        subprocess.run([str(tar2sqfs), '--no-skip', '--quiet', '-j', '1', '-c', 'gzip', '-b', '131072', '--exportable', 'candidate.img'], cwd=work, stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=120)
     return (work / 'candidate.img').read_bytes()
 
 def prepare(path, expected, output):
