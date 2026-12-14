@@ -47,6 +47,18 @@ def main():
     _sys.path[:] = [p for p in _sys.path
                     if 'vendor/python' not in p and 'vendor/usb' not in p]
 
+    # Several job modules call common.dependencies(), which re-inserts the
+    # bundled vendor/python tree (Windows wheels) at sys.path[0] at runtime.
+    # Preload the venv's native macOS cryptography first: sys.modules keeps the
+    # package pinned to the arm64 build with _rust.abi3.so, so the Windows
+    # _rust.pyd / .pyi stub cannot shadow it (otherwise "Encoding" is missing).
+    try:
+        import cryptography  # noqa: F401
+        import cryptography.hazmat.primitives.serialization  # noqa: F401
+    except ImportError as exc:
+        print('警告：无法加载 cryptography（%s），生成补丁可能不可用；'
+              '请重新运行 install.command。' % exc, file=sys.stderr)
+
     from product_version import VERSION
     from product_integrity import verify_release
     verify_release()
