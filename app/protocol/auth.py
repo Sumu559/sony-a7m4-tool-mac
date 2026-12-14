@@ -101,6 +101,9 @@ class LibusbCameraDriver(object):
         self.dev = dev
         self.rec = recorder
         self.timeout = timeout_ms
+        cfg = dev.get_active_configuration()
+        intf = cfg[0, 0]
+        eps = {e.bEndpointAddress: e for e in intf}
         # macOS: kernel mass-storage/MTP driver may claim interface 0. Detach it
         # so libusb can drive the bulk endpoints (WinUSB already does this on Windows).
         if sys.platform == 'darwin':
