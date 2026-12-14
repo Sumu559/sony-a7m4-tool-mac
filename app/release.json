@@ -44,7 +44,7 @@
     "app/product_integrity.py": "88459f480ad4b2b0b3ac74b7baa339c4ad86029e18273eacf62031ae800b3198",
     "app/product_version.py": "2a1683f3a498f8c99887ed0cc618ae0d7d887da0f85a3505bb38683370901bc8",
     "app/profiles/profile.json": "7b911416eed478c7a19e537a3f9a84ba9918eb886186f0c6a25091bc897b375c",
-    "app/protocol/auth.py": "9e805e2923166ca897657063ebcb0ef4053a1c16efa85025582de53c553ab7f7",
+    "app/protocol/auth.py": "ae5b4045faad46edcf36b93c2d987029893be44fdf7e9fa80ef7207a20fe5b14",
     "app/protocol/identity.py": "00dea97ca9c56c12e7f1d602a0eace5cb5617f326de7bdfc66bdb1801d784ba4",
     "app/provider/engine.py": "f1b8888a5d10d0eff5c8d72881e9359f535835fa272f7170e0b1d6e291e396c5",
     "app/provider/provider.py": "85474de86b043a9ce11dc895645eae323aecf0232f18ad529a6b07033d682059",
