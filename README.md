@@ -11,6 +11,7 @@
 > **[M4-Camera-Tool-Mac-1.03.zip](https://github.com/Sumu559/sony-a7m4-tool-mac/releases/download/v1.03-mac/M4-Camera-Tool-Mac-1.03.zip)**（约 5 MB）。
 >
 > 解压后：**① 双击 `install.command`**（首次自动装环境，约 1–3 分钟，需联网）→ **② 双击 `启动.command`** 打开工具。
+> 启动时**会弹出系统密码框，请输入开机密码**：macOS 要求管理员权限才能接管被内核驱动占用的相机 USB 接口，否则 USB 操作会报 `Access denied (insufficient permissions)`。
 > 如遇系统拦截：右键 → 打开；或在终端执行 `xattr -cr 解压后的目录`。
 >
 > 压缩包不含运行环境（Python 解释器软链到本机路径，打包给别人无法使用），由 `install.command` 在你自己的 Mac 上自动重建，因此任何 Apple Silicon Mac 都能用。
@@ -40,6 +41,7 @@
 - **Apple Silicon Mac**（M1/M2/M3 等 arm64）—— 本包锁定 arm64 架构，Intel Mac 不支持
 - **macOS** + Python 3.12/3.13（需含 tkinter）
 - 相机以 **USB 海量存储模式**连接，使用**数据线**
+- **管理员权限**：macOS 的 libusb 只有以 root 运行才能把相机 USB 接口从内核大容量存储驱动手中接管过来；`启动.command` 会自动弹出系统密码框请求提权。仅做只读诊断可用 `M4_NO_ELEVATE=1` 跳过提权
 - 自行准备适用的 `BODYDATA.DAT`（本仓库不含任何固件或机身数据）
 
 ## 安装
