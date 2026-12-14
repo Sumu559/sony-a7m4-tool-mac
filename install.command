@@ -44,10 +44,13 @@ if ! "$VPY" -c "import tkinter; tkinter.Tk().withdraw()" 2>/dev/null; then
     echo "警告：tkinter 图形界面未能初始化，脚本会尝试自动配置（run_mac.py 已内置 Tcl/Tk 路径修复）。"
 fi
 
-# 5. Rebuild the integrity manifest so it matches exactly the files shipped here.
+# 5. Ensure shipped native tools stay executable (some unarchivers drop mode bits).
+chmod 755 tools/squashfs/sqfs2tar tools/squashfs/tar2sqfs 2>/dev/null || true
+
+# 6. Rebuild the integrity manifest so it matches exactly the files shipped here.
 "$VPY" -B resign.py
 
-# 6. Final self-check.
+# 7. Final self-check.
 echo "== 自检 =="
 "$VPY" -B -u run_mac.py --check
 
