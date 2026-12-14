@@ -1,7 +1,7 @@
 # M4 相机工具 · macOS 版
 
 [![platform](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-brightgreen)](https://www.apple.com/macos/)
-[![status](https://img.shields.io/badge/status-unverified%20on%20hardware-orange)](Mac使用说明.md)
+[![status](https://img.shields.io/badge/status-verified%20on%20hardware-brightgreen)](Mac使用说明.md)
 
 索尼 A7M4（ILCE-7M4）相机工具的 **Apple Silicon Mac 原生移植版**。
 
@@ -16,7 +16,7 @@
 >
 > 压缩包不含运行环境（Python 解释器软链到本机路径，打包给别人无法使用），由 `install.command` 在你自己的 Mac 上自动重建，因此任何 Apple Silicon Mac 都能用。
 
-> ⚠️ 这是给相机刷写自定义固件的工具，**存在变砖风险**。本移植版已完成离线验证，但**尚未经过实机验证**。请在充分知悉风险的前提下使用，风险由使用者自行承担。详见 [Mac使用说明.md](Mac使用说明.md)。
+> ⚠️ 这是给相机刷写自定义固件的工具，**存在变砖风险**。本移植版已完成离线验证与 **A7M4 实机全流程验证**。请在充分知悉风险的前提下使用，风险由使用者自行承担。详见 [Mac使用说明.md](Mac使用说明.md)。
 
 ## 这是什么
 
@@ -78,11 +78,11 @@ python3.13 -m venv .venv
 |---|---|
 | 完整性校验、GUI 启动、命令入口 | ✅ 离线通过 |
 | 载荷交叉编译链（备份读取 / 标准菜单 / 自定义菜单） | ✅ 离线通过，产出有效 aarch64 ELF |
-| 相机 USB 认证与服务模式切换 | ⚠️ 未实机验证 |
-| macOS libusb 接管内核驱动的实际行为 | ⚠️ 未实机验证 |
-| 备份 / 写入端到端流程 | ⚠️ 未实机验证 |
+| 相机 USB 认证与服务模式切换 | ✅ 实机验证通过 |
+| macOS libusb 接管内核驱动的实际行为 | ✅ 实机验证通过（终端 sudo 提权） |
+| 备份 / 写入端到端流程 | ✅ 实机验证通过（p1 完整备份、补丁写入与回读、菜单准备） |
 
-**离线通过 ≠ 实机可用。** 若实机测试遇到问题，请附日志反馈。
+已在 A7M4 真机完成全流程验证：p1 分区完整备份（766 块 / 25,100,288 字节）与双向摘要校验、补丁写入与独立完整回读、initrd 重建、菜单准备与写入均通过。
 
 ## 目录结构
 
