@@ -128,6 +128,16 @@ def recover(windows=None, *, wait_seconds=35, sleep=time.sleep, clock=time.monot
 
 def _recover(windows=None, *, wait_seconds=35, sleep=time.sleep, clock=time.monotonic):
     verify_release()
+    # macOS has no WinUSB driver to restore. libusb releases the interface when
+    # the session ends; just verify the camera is back in normal USB mode.
+    import sys
+    if sys.platform == 'darwin':
+        from mac_provider import Provider
+        outcome = Provider().restore(PRIVATE, confirmation=False)
+        if outcome == 'VERIFIED':
+            return reply('USB_RESTORE_COMPLETE', '普通 USB 连接已正常，无需修改驱动。')
+        return reply('USB_RESTORE_REPLUG',
+                     '请保持相机开机，拔下再插上 USB 线，然后再次点击“恢复普通 USB”。')
     windows = windows or Windows()
     prior = pending()
     if prior and prior['phase'] not in ('VERIFIED', 'CANCELLED_BEFORE_CHANGE'):
