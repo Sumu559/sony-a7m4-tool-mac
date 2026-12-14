@@ -22,8 +22,8 @@ import time
 from data_paths import data_root
 from diagnostics import OperationFailure
 
-CASE = Path(__file__).resolve().parents[1] / 'workflow'
-ROOT = Path(__file__).resolve().parents[2]
+CASE = Path(__file__).resolve().parents[0] / 'workflow'
+ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'app'
 ENROLLMENT = data_root(ROOT) / 'workflow' / 'enrollment.mac.json'
 
