@@ -29,4 +29,17 @@ fi
 
 cd "$TOOL_DIR" || exit 1
 PY="$TOOL_DIR/.venv/bin/python"
+
+# macOS: libusb can only seize a USB interface held by the kernel mass-storage
+# driver when running as root. Elevate once via the system password prompt.
+# Set M4_NO_ELEVATE=1 to stay unprivileged (read-only diagnostics will still work,
+# but any camera USB operation will report "Access denied").
+if [ "$(id -u)" -ne 0 ] && [ -z "$M4_NO_ELEVATE" ]; then
+  echo "== M4 相机工具 · 需要管理员权限 =="
+  echo "macOS 要求管理员权限才能接管相机的 USB 接口。"
+  echo "接下来会弹出系统密码框，请输入开机密码（只需一次）。"
+  ESC=$(printf '%s' "$TOOL_DIR" | sed "s/'/'\\\\''/g")
+  exec osascript -e "do shell script \"cd '$ESC' && '$ESC/.venv/bin/python' -B -u -X utf8 '$ESC/run_mac.py'\" with administrator privileges"
+fi
+
 exec "$PY" -B -u -X utf8 "$TOOL_DIR/run_mac.py" "$@"
