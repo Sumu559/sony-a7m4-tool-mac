@@ -148,7 +148,7 @@ class App:
         self.log_button = self.button(links, '查看日志', self.toggle_log)
         self.log_button.pack(side='left')
         self.button(links, '打开运行记录', self.open_records).pack(side='left', padx=8)
-        self.button(links, '使用说明', lambda: self.open_path(bridge.DELIVERY / 'Mac使用说明.md')).pack(side='right')
+        self.button(links, '使用说明', lambda: self.open_path(bridge.DELIVERY / '使用说明.md')).pack(side='right')
         self.project_link = tk.Button(links, text='GitHub 项目',
             command=self.open_project, bg=BG, fg=GREEN, activebackground=BG, activeforeground=INK,
             font=('PingFang SC', 10, 'underline'), relief='flat', borderwidth=0,
