@@ -24,7 +24,7 @@
 
 - **协议核心原样保留**：USB 认证、身份识别、p1 完整备份、补丁写入、完整回读、菜单准备——这些经过审查的逻辑一行未改。
 - **驱动层重写**：macOS 下 libusb 直接访问相机，移除了 Windows 的驱动替换、自签名证书、UAC 授权、计划任务、重启和 PowerShell 脚本。
-- **平台适配**：文件锁、进程启动、字体图标、GUI 文案改为 macOS 版本；zig 交叉编译器改用 macOS 版（通过 pip 安装）。
+- **平台适配**：文件锁、进程启动、字体图标、GUI 文案改为 macOS 版本；zig 交叉编译器改用 macOS 版（通过 pip 安装），squashfs 重建工具改用随包附带的 arm64 原生 `sqfs2tar` / `tar2sqfs`（squashfs-tools-ng 1.3.2）。
 - **完整性清单重签**：`app/release.json` 按本包实际文件重新计算 SHA-256，保留原有的防篡改校验能力。
 
 ## 功能
