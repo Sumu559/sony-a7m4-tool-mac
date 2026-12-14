@@ -122,9 +122,15 @@ class Provider:
 
     # ---- workflow steps -------------------------------------------------
     def preflight(self, folder):
+        # After a service session the camera re-enumerates before returning to
+        # normal USB identity. The Windows provider waits up to 30s here and
+        # raises CommunicationNotReady so install_controller can stop cleanly
+        # and offer "replug USB, then continue menu" instead of failing the run.
+        if not self.wait_for_normal(folder, timeout=30):
+            raise CommunicationNotReady('相机通信身份尚未恢复，请保持开机，重新插拔 USB 后重试。')
         state = self.connection_state(folder)
-        _require(state.get('normal_count') == 1 and state.get('service_count') == 0,
-                 '相机通信身份尚未就绪，请保持开机，重新插拔 USB 后重试。')
+        if state.get('normal_count') != 1 or state.get('service_count') != 0:
+            raise CommunicationNotReady('相机通信身份尚未就绪，请保持开机，重新插拔 USB 后重试。')
         row = self.same_body(state)
         expected = self.binding.get('camera_instance_sha256')
         if expected:
