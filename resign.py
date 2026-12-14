@@ -54,10 +54,11 @@ def build():
             rel = path.relative_to(ROOT).as_posix()
             files[rel] = sha256(path)
 
-    # 3. macOS zig compiler (the single native tool we ship).
-    zig = ROOT / 'tools/zig/zig'
-    if zig.exists():
-        files['tools/zig/zig'] = sha256(zig)
+    # 3. Native tools shipped with the macOS package.
+    for rel in ('tools/zig/zig', 'tools/squashfs/sqfs2tar', 'tools/squashfs/tar2sqfs'):
+        path = ROOT / rel
+        if path.exists():
+            files[rel] = sha256(path)
 
     # 4. Documentation and licenses that actually exist.
     for name in ('README.md', 'THIRD_PARTY.md', '使用说明.md', 'Mac使用说明.md', '诊断连接.py'):
