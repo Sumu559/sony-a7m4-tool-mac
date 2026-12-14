@@ -472,10 +472,10 @@
     "vendor/usb/usb/util.py": "4be8a03d725fb82f773ed79b890ba3167781e9cee722015228d369c25cd19294",
     "tools/squashfs/sqfs2tar": "931a4ff697a9d039226d5c4ae2c90e45449e583497fe96f23b41b165ee5283f1",
     "tools/squashfs/tar2sqfs": "63c7dbea578988f2058e8536007f8bc9aa7794ec7c00809ee8e256349fdc3569",
-    "README.md": "c4f3a809d6a5095b9eb2eb70008774ba9faee46fad417522a9ef2689b11acb44",
+    "README.md": "b3a9f2d3cf05d2a7407903b2d7e3f161a9ce6ac0e946958e7332775267bbe704",
     "THIRD_PARTY.md": "d972b3ce0bc109bd8279a55fa5159d913e88a5ea8617af80c7c5de79b2e10af9",
     "使用说明.md": "654a03b05fb360f420edc47b7c30609dd89a06fe593556d3608bdab82b694434",
-    "Mac使用说明.md": "8164e234773257d97f1685da6e6f5cdcd151b50301d963fc06486f85bb94b5b0",
+    "Mac使用说明.md": "fbfdd6b61bd56bcd8fb6b0b4ad1735093cc6ef51a86d2c47fb1bcb1c0fa691aa",
     "诊断连接.py": "06972fbe848ed9b7e5d0109b63d037b09fb2c1629502d8da42de78da3a54ce7f"
   },
   "per_operation_validation": "integrity_only",
