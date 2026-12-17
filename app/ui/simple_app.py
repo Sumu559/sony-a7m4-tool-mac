@@ -16,7 +16,7 @@ PROJECT_URL = 'https://github.com/Erlla/sony-a7m4-custom-firmware'
 NEW = {'CONNECTION_STOPPED', 'NO_FLOW', 'COMPLETE', 'CANCELLED_BEFORE_DEVICE', 'READ_REJECTED_COMPLETE', 'ABANDONED_BEFORE_MENU'}
 RECOVERY = {'PATCH_RECOVERY', 'POST_RESTART_NORMAL_CHECK', 'WAITING_FOR_RESTART', 'WAITING_FOR_NORMAL', 'PATCH_REJECTED_RECOVERY'}
 HANDOFF = {'AWAITING_MENU_OBSERVATION', 'WAITING_FOR_USER_INSTALL_RESULT'}
-ALLOWED = {'simple-start', 'simple-continue', 'simple-installed', 'simple-failure', 'simple-recover-usb'}
+ALLOWED = {'simple-start', 'simple-continue', 'simple-installed', 'simple-failure', 'simple-recover-usb', 'flow-rebind'}
 
 USB_RECOVERY = {'PATCH_RECOVERY', 'PATCH_REJECTED_RECOVERY', 'REVIEW_REQUIRED', 'USB_RECOVERY_WAITING'}
 
@@ -125,6 +125,8 @@ class App:
         self.primary.pack(side='left')
         self.restore = self.button(controls, '恢复普通 USB', self.recover_usb)
         self.restore.pack(side='left', padx=(12, 0))
+        self.rebind = self.button(controls, '绑定新机身', self.rebind_body)
+        self.rebind.pack(side='left', padx=(12, 0))
         self.issue = self.button(controls, '遇到问题', self.failure)
         self.issue.pack(side='left', padx=(12, 0))
         self.result = tk.StringVar(value='')
@@ -188,6 +190,7 @@ class App:
         enabled = self.action is not None and (not self.jobs.busy) and (not fresh or self.ready.get())
         self.primary.configure(state='normal' if enabled else 'disabled')
         self.restore.configure(state='normal' if not self.jobs.busy else 'disabled')
+        self.rebind.configure(state='normal' if not self.jobs.busy else 'disabled')
         if self.state['phase'] in HANDOFF:
             if not self.issue.winfo_manager():
                 self.issue.pack(side='left', padx=(12, 0))
@@ -254,6 +257,17 @@ class App:
                     return
                 arguments = ['--confirmed']
             self.run('simple-recover-usb', arguments)
+
+    def rebind_body(self):
+        self.refresh()
+        if self.rebind.cget('state') != 'normal':
+            return
+        if not messagebox.askokcancel('绑定新机身',
+                '将把当前连接的 ILCE-7M4 记为新的绑定机身，原绑定记录会归档保存。\n'
+                '请确认：只连接了这一台机身、相机已开机并处于 USB 海量存储模式、当前未在更新中。',
+                parent=self.root):
+            return
+        self.run('flow-rebind')
 
     def poll(self):
         if self.closed:

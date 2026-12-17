@@ -7,7 +7,7 @@ Implemented interface (see workflow/user_provider.py and receiver_stock/orchestr
     check(), binding_path(), load_legacy(), same_body(), storage_accessible()
     preflight(folder), bind(folder), session(folder) [contextmanager],
     hold_session(session), normal_ready(folder), wait_for_normal(folder, timeout=),
-    restore(folder, confirmation=False), enroll()
+    restore(folder, confirmation=False), enroll(), rebind()
 """
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -204,7 +204,7 @@ def enroll():
     from product_integrity import verify_release
     verify_release()
     _require(not ENROLLMENT.exists(),
-             '此 Mac 已完成初始化。如需重新绑定，请先移除运行记录目录。')
+             '此 Mac 已完成初始化。如需重新绑定，请使用“绑定新机身”入口。')
     import mac_usb
     state = mac_usb.connection_state()
     _require(state.get('normal_count') == 1 and state.get('service_count') == 0,
@@ -217,3 +217,49 @@ def enroll():
     _atomic(ENROLLMENT, binding)
     Provider().check()
     return dict(passed=True, scope='macos_current_user_and_one_body', firmware_operations=0)
+
+
+def rebind():
+    """Explicitly bind the tool to the currently connected ILCE-7M4 body.
+
+    The old binding is archived before replacement; no firmware operation is
+    performed and the same model / single-device checks still apply.
+    """
+    from product_integrity import verify_release
+    verify_release()
+    import mac_usb
+    state = mac_usb.connection_state()
+    _require(state.get('normal_count') == 1 and state.get('service_count') == 0,
+             '未检测到唯一的普通 USB 模式 M4。请只连接一台已开机的 ILCE-7M4，设为 USB 海量存储模式后重新连接。')
+    identity, serial = mac_usb.read_identity()
+    digest = hashlib.sha256(serial.upper().encode()).hexdigest().lower()
+    previous, archive = None, None
+    if ENROLLMENT.exists():
+        old = json.loads(ENROLLMENT.read_text(encoding='utf-8'))
+        _require(old.get('schema') == 'm4-user-enrollment/1' and
+                 old.get('model') == 'ILCE-7M4' and old.get('platform') == 'macos' and
+                 isinstance(old.get('identity'), dict) and
+                 old['identity'].get('model') == 'ILCE-7M4' and
+                 len(old['identity'].get('normal_usb_serial_sha256', '')) == 64,
+                 '现有绑定记录格式异常，请先查看运行记录，不要自动覆盖。')
+        previous = str(old.get('camera_instance_sha256', '')).lower()
+        _require(len(previous) == 64 and all(c in '0123456789abcdef' for c in previous),
+                 '现有绑定记录的机身摘要无效，请先查看运行记录，不要自动覆盖。')
+        if previous == digest:
+            Provider().check()
+            return dict(passed=True, unchanged=True, model='ILCE-7M4', platform='macos',
+                        camera_instance_sha256=digest, firmware_operations=0)
+        import uuid
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
+        archive = ENROLLMENT.parent / ('enrollment.mac.' + previous[:12] + '.' + stamp + '.archive.json')
+        _require(not archive.exists(), '归档文件已存在，请保留原记录后重试。')
+        _atomic(archive, dict(old, archived_utc=_utc(), reason='rebind_to_current_body'))
+        _require(archive.exists(), '原绑定记录归档失败，未更换绑定。')
+    binding = dict(schema='m4-user-enrollment/1', model='ILCE-7M4', platform='macos',
+                   identity=identity, camera_instance_sha256=digest,
+                   created_utc=_utc(), firmware_operations=0, rebound_from=previous)
+    _atomic(ENROLLMENT, binding)
+    Provider().check()
+    return dict(passed=True, unchanged=False, model='ILCE-7M4', platform='macos',
+                camera_instance_sha256=digest, previous_camera_instance_sha256=previous,
+                archive=str(archive) if archive else None, firmware_operations=0)

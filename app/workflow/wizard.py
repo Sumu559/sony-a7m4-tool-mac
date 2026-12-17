@@ -83,10 +83,11 @@ def act(action, **unused):
     sys.path.insert(0, str(backend.frozen.OLD_TOOL))
     from engine import single_instance
     with single_instance(state_path(backend.frozen.OLD_TOOL)):
-        if action == 'setup':
-            require(load()['phase'] in TERMINAL | {'NO_FLOW'}, '有未完成流程，不能重新初始化')
-            from user_provider import enroll
-            return dict(schema='m4-user-flow/1', phase='SETUP_COMPLETE', **enroll())
+        if action in ('setup', 'rebind'):
+            require(load()['phase'] in TERMINAL | {'NO_FLOW'}, '有未完成流程，不能重新绑定机身')
+            from user_provider import enroll, rebind
+            result = rebind() if action == 'rebind' else enroll()
+            return dict(schema='m4-user-flow/1', phase='SETUP_COMPLETE', **result)
         if action == 'status':
             return load()
         raise ValueError('不支持的操作')

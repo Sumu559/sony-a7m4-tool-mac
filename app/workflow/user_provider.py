@@ -19,6 +19,7 @@ import mac_provider as _impl
 Provider = _impl.Provider
 binding_path = _impl.binding_path
 enroll = _impl.enroll
+rebind = _impl.rebind
 CommunicationNotReady = _impl.CommunicationNotReady
 
-__all__ = ['Provider', 'binding_path', 'enroll', 'CommunicationNotReady']
+__all__ = ['Provider', 'binding_path', 'enroll', 'rebind', 'CommunicationNotReady']

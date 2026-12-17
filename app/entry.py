@@ -27,11 +27,12 @@ if len(sys.argv) > 1:
         ensure_session()
         sys.argv = [str(ROOT / 'app/workflow/simple_workflow.py'), action[7:], *arguments]
         runpy.run_path(sys.argv[0], run_name='__main__')
-    elif action == 'flow-setup':
+    elif action in ('flow-setup', 'flow-rebind'):
         ensure_session()
         import wizard
         import json
-        print(json.dumps(wizard.act('setup'), ensure_ascii=False))
+        name = 'setup' if action == 'flow-setup' else 'rebind'
+        print(json.dumps(wizard.act(name), ensure_ascii=False))
     elif action == '--check':
         import json
         print(json.dumps(dict(version=VERSION, integrity=True, device_operations=0)))

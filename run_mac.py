@@ -70,13 +70,14 @@ def main():
         if action == 'agent':
             import agent_api
             raise SystemExit(agent_api.main(rest))
-        elif action.startswith('simple-') or action == 'flow-setup':
+        elif action.startswith('simple-') or action in ('flow-setup', 'flow-rebind'):
             ensure_session()
             import runpy
-            if action == 'flow-setup':
+            if action in ('flow-setup', 'flow-rebind'):
                 import wizard
                 import json
-                print(json.dumps(wizard.act('setup'), ensure_ascii=False))
+                name = 'setup' if action == 'flow-setup' else 'rebind'
+                print(json.dumps(wizard.act(name), ensure_ascii=False))
             else:
                 target = APP / 'workflow/simple_workflow.py'
                 sys.argv = [str(target), action[7:], *rest]
