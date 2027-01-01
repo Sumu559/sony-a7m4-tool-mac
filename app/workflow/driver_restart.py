@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import os
 import subprocess
+import sys
 from connection_stop import ConnectionStop
 
 MESSAGE = 'Windows 驱动变更需要重启电脑才能生效。请保存工作并重启 Windows，然后重新打开工具。当前操作已停止。'
@@ -14,6 +15,8 @@ class WindowsRestartRequired(ConnectionStop):
 
 
 def check(*, confirm=False):
+    if sys.platform != 'win32':
+        return {'phase': 'READY', 'restart_required': False}
     ps = Path(os.environ.get('SystemRoot', 'C:/Windows')) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
     environment = os.environ.copy(); environment.pop('PSModulePath', None)
     result = subprocess.run([str(ps), '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
